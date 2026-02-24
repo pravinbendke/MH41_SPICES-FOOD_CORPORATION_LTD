@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MH41 Spices & Food Corporation Ltd</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-text">
+            <h1>MH41 SPICES & FOOD CORPORATION LTD</h1>
+            <p>Manufacturer & Supplier | Since 2018</p>
+            <p>शुद्ध मसाले, अस्सल चव | 2018 पासून</p>
+        </div>
+        <div class="header-logo">
+            <img src="p_l.png" alt="MH41 Logo" />
+        </div>
+    </header>
+    <div class="hero">
+        <h2>Bulk Orders Accepted | Wholesale Available</h2>
+        <p>Pure • Hygienic • Authentic Taste</p>
+        <a class="btn" href="https://wa.me/917558754117">Order on WhatsApp</a>
+    </div>
+    <section>
+        <h2>About Us</h2>
+            <p>
+                MH41 Spices & Food Corporation Ltd is a Maharashtra-based brand engaged in manufacturing and supplying
+                high-quality Papad, Shevai, Kurdai, Masalas and all types of food products. We are committed to purity,
+                hygiene and authentic taste.
+            </p>
+    </section>
+    <section>
+        <h2>Our Products</h2>
+        <div class="products">
+            <div class="card">
+                Papad <br/>
+                <input type="number" id="papadQty" placeholder="Qty (kg)" min="1" />
+                <br/>
+                <button class="btn" onclick="orderProduct('Papad', 'papadQty')">Order</button>
+            </div>
+            <div class="card">
+                Shevai <br/>
+                <input type="number" id="shevaiQty" placeholder="Qty (kg)" min="1" />
+                <br/>
+                <button class="btn" onclick="orderProduct('Shevai', 'shevaiQty')">Order</button>
+            </div>
+            <div class="card">
+                Kurdai <br/>
+                <input type="number" id="kurdaiQty" placeholder="Qty (kg)" min="1" />
+                <br/>
+                <button class="btn" onclick="orderProduct('Kurdai', 'kurdaiQty')">Order</button>
+            </div>
+            <div class="card">
+                Masala <br/>
+                <input type="number" id="masalaQty" placeholder="Qty (kg)" min="1" />
+                <br/>
+            <button class="btn" onclick="orderProduct('Masala', 'masalaQty')">Order</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>Contact Us</h2>
+        <p><strong>Phone / WhatsApp:</strong> 7558754117 / 9823181717</p>
+        <p><strong>Address:</strong> Taluka Malegaon, District Nashik, Maharashtra</p>
+    </section>  
+
+    <footer>
+        <p>© 2018–2026 MH41 Spices & Food Corporation Ltd</p>
+    </footer>
+    <script>
+            function orderProduct(productName, qtyId) {
+            let qty = document.getElementById(qtyId).value;
+
+            if (qty === "" || qty <= 0) {
+                alert("Please enter quantity");
+                return;
+            }
+
+            let phoneNumber = "917558754117";
+
+            let message = `Hello MH41 Spices,%0A
+            I want to order:%0A 
+            Product :${productName}%0A
+            Quantity: ${qty} kg%0A
+            Please share price and delivery details.`;
+
+            let whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+
+            window.open(whatsappURL, "_blank");
+            }
+
+    </script>
+</body>
+</html>
